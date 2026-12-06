@@ -45,7 +45,7 @@ FRED_HINTS = {
 }
 
 
-def _http_get(url: str, timeout: int = 12) -> str:
+def _http_get(url: str, timeout: int = 20) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json,text/csv,application/xml,*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
