@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "prediction-market-macro-quant-mcp",
+  "title": "Prediction Market & Macro Quant MCP (Polymarket + FRED + Yahoo Monte Carlo)",
+  "description": "Real-time Polymarket odds, Metaculus forecasts, official FRED macro series, and 10,000-path Yahoo Finance bootstrap Monte Carlo engine formatted for AI agents and MCP.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
