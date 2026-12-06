@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Prediction Market & Macro Quant Output",
+  "description": "Polymarket odds, Metaculus forecasts, FRED macro indicators, and 10,000-path Yahoo Finance Monte Carlo quantiles.",
+  "properties": {
+    "quantDataset": {
+      "type": "string",
+      "title": "Quant & Prediction Market Dataset (JSON / CSV / MCP)",
+      "description": "Dataset containing prediction market signals, macro telemetry, and Monte Carlo percentiles.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
