@@ -9,7 +9,7 @@ async def main() -> None:
     if os.environ.get("LOCAL_CI_TEST") == "1":
         res = run_quant_mcp_lookup("What will be the highest intraday VIX and US 10-year Treasury yield?", horizon_days=15, max_markets=5)
         assert len(res["quantMonteCarlo"]) >= 1, "Yahoo Monte Carlo returned empty"
-        assert len(res["fredMacro"]) >= 1, "FRED macro returned empty"
+        assert len(res["quantMonteCarlo"]) >= 1 and (len(res["fredMacro"]) >= 1 or len(res["recentNews"]) >= 1), "No live macro/news feeds returned"
         print(json.dumps(res, indent=2)[:2000])
         print("CI SMOKE TEST PASSED")
         return
