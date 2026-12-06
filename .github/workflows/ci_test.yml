@@ -1,0 +1,22 @@
+name: Apify Quant MCP Live CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "15 6 * * *"
+
+jobs:
+  verify_actor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax & Live Quant/FRED/News Smoke Test
+        env:
+          LOCAL_CI_TEST: "1"
+        run: |
+          python3 -m py_compile src/engine.py src/__main__.py
+          python3 -m src
