@@ -1,0 +1,104 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "title": "Record Type",
+        "description": "polymarket_market, metaculus_question, fred_series, or monte_carlo_simulation"
+      },
+      "id": {
+        "type": "string",
+        "title": "Identifier / Ticker",
+        "description": "Market slug, series ID, or ticker symbol"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title / Question",
+        "description": "Market question, macro indicator, or asset title"
+      },
+      "primaryValue": {
+        "type": [
+          "number",
+          "string",
+          "null"
+        ],
+        "title": "Primary Value / Probability",
+        "description": "Probability, latest macro value, or spot price"
+      },
+      "volumeOrHorizon": {
+        "type": [
+          "number",
+          "string",
+          "null"
+        ],
+        "title": "Volume / Horizon",
+        "description": "Market volume USD or forecast horizon"
+      },
+      "url": {
+        "type": "string",
+        "title": "Source URL",
+        "description": "Direct link to official market or data source"
+      },
+      "fetchedAtUtc": {
+        "type": "string",
+        "title": "Fetched At (UTC)",
+        "description": "ISO-8601 timestamp"
+      }
+    },
+    "required": [
+      "recordType",
+      "title"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Quant & Prediction Market Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "id",
+          "title",
+          "primaryValue",
+          "volumeOrHorizon",
+          "url",
+          "fetchedAtUtc"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "id": {
+            "label": "ID / Ticker",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title / Question",
+            "format": "text"
+          },
+          "primaryValue": {
+            "label": "Value / Odds",
+            "format": "text"
+          },
+          "volumeOrHorizon": {
+            "label": "Volume / Horizon",
+            "format": "text"
+          },
+          "url": {
+            "label": "Source URL",
+            "format": "link"
+          },
+          "fetchedAtUtc": {
+            "label": "Timestamp",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
